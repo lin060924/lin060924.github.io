@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420" role="img" aria-label="命令行记账本多平台导入与跨平台去重产品流程图">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; }
+      .title { font: 700 20px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .sub { font: 400 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 12; }
+      .box-accent { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.8; rx: 12; }
+      .box-warn { fill: #fffbeb; stroke: #d97706; stroke-width: 1.8; rx: 12; }
+      .box-ok { fill: #ecfdf5; stroke: #059669; stroke-width: 1.8; rx: 12; }
+      .h { font: 700 14px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+      .p { font: 400 12px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#head); }
+      .tag { font: 600 11px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #1d4ed8; }
+    </style>
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <rect class="bg" width="920" height="420" rx="16" />
+  <text class="title" x="32" y="42">命令行记账本：多平台账单导入与防重决策流程</text>
+  <text class="sub" x="32" y="66">核心产品设计：用「合规导入 + 退款冲销 + 三选一跨平台确认」替代高风控的自动爬虫与静默覆盖</text>
+
+  <!-- Step 1 -->
+  <rect class="box" x="32" y="100" width="180" height="120" rx="12" />
+  <text class="tag" x="48" y="124">1. 多渠道输入</text>
+  <text class="h" x="48" y="148">官方导出账单</text>
+  <text class="p" x="48" y="172">• 微信 (.xlsx / .csv)</text>
+  <text class="p" x="48" y="191">• 支付宝 (.csv / .xlsx)</text>
+  <text class="p" x="48" y="210">• 银行流水 (单/双列)</text>
+
+  <path class="arrow" d="M 212 160 L 252 160" />
+
+  <!-- Step 2 -->
+  <rect class="box-accent" x="256" y="100" width="190" height="120" rx="12" />
+  <text class="tag" x="272" y="124">2. 清洗与退款冲销</text>
+  <text class="h" x="272" y="148">编码兼容 &amp; 去噪</text>
+  <text class="p" x="272" y="172">• 自动识别 UTF-8 / GBK</text>
+  <text class="p" x="272" y="191">• 过滤零钱充值/不计收支</text>
+  <text class="p" x="272" y="210">• 14 天内同商户退款对冲</text>
+
+  <path class="arrow" d="M 446 160 L 486 160" />
+
+  <!-- Step 3 -->
+  <rect class="box-warn" x="490" y="100" width="205" height="120" rx="12" />
+  <text class="tag" x="506" y="124" style="fill:#b45309;">3. 跨平台重复检测</text>
+  <text class="h" x="506" y="148">同额 ±1 天渠道比对</text>
+  <text class="p" x="506" y="172">银行备注含财付通/支付宝</text>
+  <text class="p" x="506" y="191">不静默覆盖，交由用户选择：</text>
+  <text class="p" x="506" y="210">1.跳过 / 2.替换 / 3.全导</text>
+
+  <path class="arrow" d="M 695 160 L 735 160" />
+
+  <!-- Step 4 -->
+  <rect class="box-ok" x="739" y="100" width="150" height="120" rx="12" />
+  <text class="tag" x="755" y="124" style="fill:#047857;">4. 安全落盘</text>
+  <text class="h" x="755" y="148">本地快照与输出</text>
+  <text class="p" x="755" y="172">• 变更前自动备份</text>
+  <text class="p" x="755" y="191">• records.json</text>
+  <text class="p" x="755" y="210">• 月/年度 Excel 报表</text>
+
+  <!-- Bottom Highlights -->
+  <rect class="box" x="32" y="258" width="272" height="126" rx="12" />
+  <text class="h" x="50" y="286">取舍 1：为何不自动爬账单？</text>
+  <text class="p" x="50" y="310">微信/支付宝/银行无个人查询 API，</text>
+  <text class="p" x="50" y="328">强行模拟登录触发人脸风控且不安全；</text>
+  <text class="p" x="50" y="346">改为官方导出 + 一键导入兼顾合规与</text>
+  <text class="p" x="50" y="364">零隐私泄露。</text>
+
+  <rect class="box" x="324" y="258" width="272" height="126" rx="12" />
+  <text class="h" x="342" y="286">取舍 2：为何不自动删重？</text>
+  <text class="p" x="342" y="310">同一天可能连续发生多笔同额小额消费</text>
+  <text class="p" x="342" y="328">（如早晚各 5 元地铁）。</text>
+  <text class="p" x="342" y="346">采用交易单号 + 出现序号 SHA-256 指纹</text>
+  <text class="p" x="342" y="364">去重，跨端冲突保留人工决策权。</text>
+
+  <rect class="box" x="616" y="258" width="273" height="126" rx="12" />
+  <text class="h" x="634" y="286">取舍 3：为何重视“后悔药”？</text>
+  <text class="p" x="634" y="310">批量导入和误删记录是个人工具最怕的</text>
+  <text class="p" x="634" y="328">高风险操作。</text>
+  <text class="p" x="634" y="346">每次导入/改删前自动生成快照，随时支持</text>
+  <text class="p" x="634" y="364">一键回滚到操作前状态。</text>
+</svg>
