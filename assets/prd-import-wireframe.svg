@@ -32,9 +32,9 @@
   <!-- Screen 1 -->
   <rect class="frame-shadow" x="36" y="84" width="272" height="304"/>
   <rect class="frame" x="30" y="78" width="272" height="304"/>
-  <rect class="chip-yellow" x="46" y="94" width="124" height="24"/>
-  <text class="h-sm" x="58" y="110">Step 1 · 预检体检卡</text>
-  <text class="txt-muted" x="180" y="110">落盘前 100% 透明</text>
+  <rect class="chip-yellow" x="46" y="94" width="138" height="24"/>
+  <text class="h-sm" x="56" y="110">Step 1 · 预检体检卡</text>
+  <text class="txt-muted" x="192" y="110">落盘前 100% 透明</text>
 
   <rect class="bar" x="46" y="130" width="240" height="58"/>
   <text class="txt-muted" x="58" y="148">原始流水支出 → 清洗后净支出</text>
@@ -61,9 +61,9 @@
   <!-- Screen 2 -->
   <rect class="frame-shadow" x="358" y="84" width="272" height="304"/>
   <rect class="frame" x="352" y="78" width="272" height="304"/>
-  <rect class="chip-pink" x="368" y="94" width="136" height="24"/>
-  <text class="txt-berry" x="380" y="110">Step 2 · 并排裁决台</text>
-  <text class="txt-muted" x="514" y="110">绝不静默覆盖</text>
+  <rect class="chip-pink" x="368" y="94" width="142" height="24"/>
+  <text class="txt-berry" x="378" y="110">Step 2 · 并排裁决台</text>
+  <text class="txt-muted" x="518" y="110">绝不静默覆盖</text>
 
   <text class="txt-muted" x="368" y="138">匹配原因：同金额 ¥29.90 · 相差 0 天</text>
 
@@ -98,8 +98,8 @@
   <!-- Screen 3 -->
   <rect class="frame-shadow" x="680" y="84" width="272" height="304"/>
   <rect class="frame" x="674" y="78" width="272" height="304"/>
-  <rect class="chip-green" x="690" y="94" width="144" height="24"/>
-  <text class="txt-green" x="702" y="110">Step 3 · 安心落盘回滚</text>
+  <rect class="chip-green" x="690" y="94" width="156" height="24"/>
+  <text class="txt-green" x="700" y="110">Step 3 · 安心落盘回滚</text>
 
   <rect class="bar" x="690" y="132" width="240" height="64"/>
   <text class="h-sm" x="702" y="152">导入完成：新增 15 笔干净记录</text>
