@@ -23,9 +23,15 @@ test("test_portfolio_schema", () => {
     assert.ok(role.label && role.tagline);
   }
 
-  assert.ok(Array.isArray(data.projects) && data.projects.length >= 1);
-  const first = data.projects[0];
-  assert.equal(first.category, "产品落地");
+  assert.ok(Array.isArray(data.projects) && data.projects.length >= 2);
+  const billCheckup = data.projects.find((p) => p.id === "bill-checkup");
+  const cliLedger = data.projects.find((p) => p.id === "cli-ledger");
+  assert.ok(billCheckup, "Portfolio must include bill-checkup project");
+  assert.ok(cliLedger, "Portfolio must include cli-ledger project");
+  assert.equal(billCheckup.category, "产品落地");
+  assert.equal(billCheckup.liveUrl, "./bill-checkup/");
+  assert.ok(billCheckup.liveLabel && billCheckup.tabs.length >= 3);
+  assert.equal(cliLedger.category, "产品落地");
 
   let hasWidget = false;
   let hasFlowImage = false;

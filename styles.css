@@ -583,6 +583,13 @@ h4 {
   flex-wrap: wrap;
 }
 
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .repo-status {
   padding: 4px 12px;
   border-radius: 8px;

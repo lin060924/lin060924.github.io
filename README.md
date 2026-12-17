@@ -13,6 +13,16 @@
 │   └── portfolio.js            # 核心内容配置（个人信息、项目案例、隐私开关）
 ├── widgets/
 │   └── cli-ledger-sim.js       # 命令行记账本状态机交互仿真器
+├── bill-checkup/               # 纯本地零上传·账单体检与可视化对账台（Web v1.0）
+│   ├── index.html              # 对账台单页结构（拖放导入/体检卡/裁决台/桑基图/洞察/导出）
+│   ├── styles.css              # 复用主站温暖手账变量的对账台样式
+│   ├── xlsx-reader.js          # 纯原生 ZIP + DecompressionStream XLSX 解析器
+│   ├── parser.js               # UTF-8/GBK 编码探测、三端账单解析与窄边界中性过滤
+│   ├── reconciler.js           # 14 天退款冲销、跨平台重复裁决、恒等式汇总与安全 CSV 导出
+│   ├── insights.js             # 拿铁因子、深夜消费、Top 5 商户、恩格尔系数与结余率
+│   ├── sankey.js               # 纯原生 SVG 资金流向桑基图
+│   ├── sample-data.js          # 三渠道脱敏示例账单包
+│   └── app.js                  # 对账台交互与会话级分类规则微调
 ├── assets/                     # 原型图、流程图等本地图片资源
 ├── profile-readme/
 │   └── README.md               # 配套的 GitHub 个人主页介绍模板

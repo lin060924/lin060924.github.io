@@ -545,14 +545,27 @@
           var footer = doc.createElement("div");
           footer.className = "project-footer";
 
+          var actionsWrap = doc.createElement("div");
+          actionsWrap.className = "project-actions";
+
+          var hasLiveLink = Boolean(proj.liveUrl && isSafeHref(proj.liveUrl));
+          if (hasLiveLink) {
+            var liveAnchor = doc.createElement("a");
+            liveAnchor.className = "btn btn-primary";
+            liveAnchor.setAttribute("href", proj.liveUrl);
+            liveAnchor.textContent = proj.liveLabel || "直接在线体验 ↗";
+            actionsWrap.appendChild(liveAnchor);
+          }
+
           var openBtn = doc.createElement("button");
           openBtn.type = "button";
-          openBtn.className = "btn btn-primary";
-          openBtn.textContent = "查看产品案例与在线仿真";
+          openBtn.className = hasLiveLink ? "btn btn-secondary" : "btn btn-primary";
+          openBtn.textContent = proj.ctaLabel || "查看产品案例与在线仿真";
           openBtn.addEventListener("click", function () {
             openProjectModal(proj);
           });
-          footer.appendChild(openBtn);
+          actionsWrap.appendChild(openBtn);
+          footer.appendChild(actionsWrap);
 
           if (proj.repo && proj.repo.label) {
             var repoEl = doc.createElement("span");
