@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>账单体检与可视化对账台 · lin060924</title>
+  <meta name="description" content="纯浏览器本地计算、零上传的微信/支付宝/银行账单体检与可视化对账台">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="xlsx-reader.js"></script>
+  <script defer src="parser.js"></script>
+  <script defer src="reconciler.js"></script>
+  <script defer src="insights.js"></script>
+  <script defer src="sankey.js"></script>
+  <script defer src="sample-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="bc-brand-group">
+        <a class="bc-back-link" href="../index.html">← 返回作品集</a>
+        <span class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>账单体检与可视化对账台</span>
+        </span>
+      </div>
+      <div class="bc-header-actions">
+        <span class="bc-privacy-badge" title="全部解析与计算在浏览器本地内存完成，无任何外发网络请求">纯本地计算 · 零上传</span>
+        <button id="theme-toggle" type="button" class="theme-btn">深色模式</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container bc-main">
+    <!-- 模块一：导入与零门槛体验区 -->
+    <section class="bc-card bc-import-section" aria-labelledby="import-heading">
+      <div class="bc-section-head">
+        <div>
+          <span class="hero-badge">v1.0 纯本地 Web 演进版 · 断网可用</span>
+          <h1 id="import-heading" class="bc-title">拖入多渠道账单，3 秒看清真实净支出</h1>
+          <p class="bc-lead">
+            支持同时或分批导入 <strong>微信（.csv / .xlsx）</strong>、<strong>支付宝（.csv）</strong> 与 <strong>银行流水（.csv）</strong>。
+            文件全程不离开你的浏览器，刷新即清除，零隐私留痕。
+          </p>
+        </div>
+        <div class="bc-import-cta">
+          <button id="load-sample-btn" type="button" class="btn btn-primary">一键载入脱敏示例账单包（微信+支付宝+银行）</button>
+          <button id="clear-all-btn" type="button" class="btn btn-secondary" hidden>清空重建</button>
+        </div>
+      </div>
+
+      <label id="drop-zone" class="bc-dropzone" for="file-input" tabindex="0">
+        <input id="file-input" class="bc-file-input" type="file" multiple accept=".csv,.xlsx,.xls,.pdf">
+        <span class="bc-dropzone-icon" aria-hidden="true">📂</span>
+        <span class="bc-dropzone-title">将微信 / 支付宝 / 银行账单拖到这里，或点击选择多个文件</span>
+        <span class="bc-dropzone-hint">自动探测 UTF-8 / GBK 编码与表头 · 先导入银行还是先导入微信结果一致</span>
+      </label>
+
+      <div id="loaded-files" class="bc-loaded-files" hidden></div>
+      <div id="import-error" class="bc-error-box" role="alert" hidden></div>
+    </section>
+
+    <!-- 体检结果主体（导入或加载示例后展开） -->
+    <div id="workspace-results" class="bc-results" hidden>
+      <!-- 模块二：账单体检总览卡 -->
+      <section class="bc-card bc-summary-section" aria-labelledby="summary-heading">
+        <div class="bc-block-head">
+          <div>
+            <h2 id="summary-heading">一、账单体检总览：为您挤出多少虚高水分？</h2>
+            <p class="bc-sub">
+              严格可验算口径：<code>原始有效支出 − 清洗后真实净支出 = 中性支出过滤 + 退款冲销净额 + 支出重复拦截</code>
+            </p>
+          </div>
+          <span id="summary-active-count" class="bc-count-pill">生效记录 0 笔</span>
+        </div>
+
+        <div class="bc-hero-metrics">
+          <div class="bc-metric-box">
+            <span class="bc-metric-label">原始流水有效支出</span>
+            <strong id="summary-raw-expense" class="bc-metric-num">¥0.00</strong>
+            <span class="bc-metric-hint">未去重、未冲销、含内部划转前</span>
+          </div>
+          <div class="bc-metric-arrow" aria-hidden="true">→</div>
+          <div class="bc-metric-box bc-metric-box--net">
+            <span class="bc-metric-label">清洗后真实净支出</span>
+            <strong id="summary-net-expense" class="bc-metric-num">¥0.00</strong>
+            <span class="bc-metric-hint">已挤出重复与退款虚高</span>
+          </div>
+          <div class="bc-metric-box bc-metric-box--saved">
+            <span class="bc-metric-label">为您挤出支出虚高水分</span>
+            <strong id="summary-expense-saved" class="bc-metric-num">¥0.00</strong>
+            <span class="bc-metric-hint">点击下方 3 张便签可逐笔溯源</span>
+          </div>
+        </div>
+
+        <div class="bc-secondary-metrics">
+          <div class="bc-mini-stat">
+            <span>真实净收入</span>
+            <strong id="summary-net-income">¥0.00</strong>
+          </div>
+          <div class="bc-mini-stat">
+            <span>本期净结余</span>
+            <strong id="summary-net-balance">¥0.00</strong>
+          </div>
+        </div>
+
+        <div class="bc-audit-notes">
+          <details class="bc-audit-note bc-audit-note--a">
+            <summary>
+              <span class="bc-note-title">1. 中性内部流转与无效单</span>
+              <strong id="note-neutral-value" class="bc-note-val">减少支出虚高 ¥0.00</strong>
+              <span id="note-neutral-sub" class="bc-note-sub">点击展开核对明细（支持误判恢复入账）</span>
+            </summary>
+            <div id="note-neutral-list" class="bc-audit-list"></div>
+          </details>
+
+          <details class="bc-audit-note bc-audit-note--b">
+            <summary>
+              <span class="bc-note-title">2. 14 天内退款双向冲销</span>
+              <strong id="note-refund-value" class="bc-note-val">减少支出虚高 ¥0.00</strong>
+              <span id="note-refund-sub" class="bc-note-sub">点击展开核对全额/部分退款冲销明细</span>
+            </summary>
+            <div id="note-refund-list" class="bc-audit-list"></div>
+          </details>
+
+          <details class="bc-audit-note bc-audit-note--c">
+            <summary>
+              <span class="bc-note-title">3. 重复消费拦截</span>
+              <strong id="note-dup-value" class="bc-note-val">减少支出虚高 ¥0.00</strong>
+              <span id="note-dup-sub" class="bc-note-sub">随下方跨平台裁决结果实时更新</span>
+            </summary>
+            <div id="note-dup-list" class="bc-audit-list"></div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 模块三：跨平台重复并排裁决台 -->
+      <section id="conflicts-section" class="bc-card bc-conflicts-section" aria-labelledby="conflicts-heading">
+        <div class="bc-block-head">
+          <div>
+            <h2 id="conflicts-heading">二、跨平台重复并排裁决台</h2>
+            <p id="conflicts-summary" class="bc-sub">检测到疑似重复时将自动在此并排对比，保留您的最终决策权，随时可切换撤销。</p>
+          </div>
+          <button id="accept-all-conflicts-btn" type="button" class="btn btn-primary" hidden>一键全部采纳推荐</button>
+        </div>
+        <div id="conflicts-list" class="bc-conflicts-list"></div>
+      </section>
+
+      <!-- 模块四：资金流向桑基图 -->
+      <section class="bc-card bc-sankey-section" aria-labelledby="sankey-heading">
+        <div class="bc-block-head">
+          <div>
+            <h2 id="sankey-heading">三、资金流向桑基图（支付渠道 → 消费分类）</h2>
+            <p class="bc-sub">基于清洗后的真实净支出实时绘制；若调整上方去重裁决或下方分类，流向图同步联动变化。</p>
+          </div>
+        </div>
+        <div id="sankey-status" class="bc-sankey-status" aria-live="polite"></div>
+        <div id="sankey-container" class="bc-sankey-wrap"></div>
+      </section>
+
+      <!-- 模块五：生活化消费洞察 -->
+      <section class="bc-card bc-insights-section" aria-labelledby="insights-heading">
+        <div class="bc-block-head">
+          <div>
+            <h2 id="insights-heading">四、生活化消费体检洞察</h2>
+            <p class="bc-sub">从隐形小额高频、深夜冲动消费、高频商户与生活结构 4 个维度还原真实消费习惯。</p>
+          </div>
+        </div>
+        <div id="insights-grid" class="bc-insights-grid"></div>
+      </section>
+
+      <!-- 模块六：清洗后明细表、分类规则微调与导出 -->
+      <section class="bc-card bc-records-section" aria-labelledby="records-heading">
+        <div class="bc-block-head">
+          <div>
+            <h2 id="records-heading">五、清洗后对账明细 · 轻点改分类与导出</h2>
+            <p class="bc-sub">点击任意记录的<strong>分类标签</strong>即可修改，支持一键记住同商户临时规则（仅存于本次会话，不落盘）。</p>
+          </div>
+          <button id="export-csv-btn" type="button" class="btn btn-primary">导出干净 CSV 对账表</button>
+        </div>
+
+        <div id="rules-bar" class="bc-rules-bar" hidden>
+          <span class="bc-rules-label">本次会话自定义分类规则：</span>
+          <div id="rules-list" class="bc-rules-list"></div>
+          <button id="reset-rules-btn" type="button" class="bc-link-btn">重置全部规则</button>
+        </div>
+
+        <div class="bc-toolbar">
+          <select id="filter-source" class="bc-select" aria-label="按支付渠道筛选">
+            <option value="ALL">全部渠道</option>
+            <option value="微信">微信</option>
+            <option value="支付宝">支付宝</option>
+            <option value="银行">银行</option>
+          </select>
+          <select id="filter-type" class="bc-select" aria-label="按收支方向筛选">
+            <option value="ALL">全部收支</option>
+            <option value="支出">仅看支出</option>
+            <option value="收入">仅看收入</option>
+          </select>
+          <select id="filter-category" class="bc-select" aria-label="按分类筛选">
+            <option value="ALL">全部分类</option>
+          </select>
+          <input id="filter-search" class="bc-search" type="search" placeholder="搜索商户或备注关键词…" aria-label="搜索商户或备注">
+          <span id="records-count" class="bc-records-count">共 0 条</span>
+        </div>
+
+        <div class="bc-table-wrap">
+          <table class="bc-table">
+            <thead>
+              <tr>
+                <th>日期与时间</th>
+                <th>渠道</th>
+                <th>分类（点击微调）</th>
+                <th>商户与备注</th>
+                <th class="is-num">金额(元)</th>
+                <th>对账标记</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="bc-table-footer">
+          <button id="show-all-records-btn" type="button" class="btn btn-secondary" hidden>显示全部记录</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>lin060924 · 账单体检与可视化对账台（纯本地零上传）</span>
+      <span>刷新页面即清空内存中的账单与临时规则</span>
+    </div>
+  </footer>
+</body>
+</html>

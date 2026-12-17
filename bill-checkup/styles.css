@@ -1,0 +1,953 @@
+/* ==========================================================
+   账单体检与可视化对账台 · 温暖手账风子页样式
+   复用主站 ../styles.css 设计变量与 [data-theme="dark"]
+   ========================================================== */
+
+.bc-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bc-back-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bc-back-link:hover {
+  background: var(--marigold);
+  color: #3a2a24;
+}
+
+.bc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bc-privacy-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--sage-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.bc-main {
+  padding-top: 28px;
+  padding-bottom: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bc-results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bc-card {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 26px;
+  box-shadow: var(--shadow-hard);
+}
+
+.bc-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.bc-title {
+  margin: 10px 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.15rem);
+  line-height: 1.25;
+}
+
+.bc-lead {
+  margin: 0;
+  max-width: 660px;
+  color: var(--text-muted);
+  font-size: 0.96rem;
+}
+
+.bc-import-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.bc-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 26px 20px;
+  border-radius: 18px;
+  border: 2.5px dashed var(--line-strong);
+  background: var(--bg-alt);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.bc-dropzone:hover,
+.bc-dropzone.is-dragover {
+  background: var(--sage-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.bc-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bc-dropzone-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.bc-dropzone-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.bc-dropzone-hint {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.bc-loaded-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.bc-file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.bc-file-remove {
+  border: none;
+  background: transparent;
+  color: var(--berry);
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 0.95rem;
+}
+
+.bc-error-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--berry);
+  background: var(--berry-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bc-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.bc-block-head h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.bc-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.bc-sub code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+}
+
+.bc-count-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  background: var(--note-a);
+  color: var(--note-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+/* ---------- 模块二：体检总览 ---------- */
+.bc-hero-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 14px;
+}
+
+.bc-metric-box {
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bc-metric-box--net {
+  background: var(--sage-soft);
+  border-color: var(--accent);
+}
+
+.bc-metric-box--saved {
+  background: var(--note-a);
+  color: var(--note-ink);
+}
+
+.bc-metric-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.bc-metric-box--saved .bc-metric-label,
+.bc-metric-box--saved .bc-metric-hint {
+  color: var(--note-ink);
+  opacity: 0.85;
+}
+
+.bc-metric-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.2;
+}
+
+.bc-metric-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bc-metric-arrow {
+  align-self: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.bc-secondary-metrics {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+}
+
+.bc-mini-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  font-size: 0.88rem;
+}
+
+.bc-mini-stat strong {
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.bc-audit-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.bc-audit-note {
+  border-radius: 16px;
+  border: 2px solid var(--line-strong);
+  padding: 14px 16px;
+  color: var(--note-ink);
+}
+
+.bc-audit-note--a {
+  background: var(--note-d);
+}
+
+.bc-audit-note--b {
+  background: var(--note-b);
+}
+
+.bc-audit-note--c {
+  background: var(--note-c);
+}
+
+.bc-audit-note summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bc-audit-note summary::-webkit-details-marker {
+  display: none;
+}
+
+.bc-note-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.bc-note-val {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+}
+
+.bc-note-sub {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+.bc-audit-list {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgba(58, 42, 36, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.83rem;
+}
+
+.bc-audit-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--line);
+}
+
+.bc-audit-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bc-audit-row-meta {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.bc-mini-btn {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bc-mini-btn:hover {
+  background: var(--marigold);
+  color: #3a2a24;
+}
+
+.bc-mini-btn.is-restored {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* ---------- 模块三：跨平台重复裁决台 ---------- */
+.bc-conflicts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bc-conflict-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--sage-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.bc-conflict-card {
+  border: 2px solid var(--line-strong);
+  border-radius: 18px;
+  padding: 18px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bc-conflict-card.is-pending {
+  border-color: var(--berry);
+}
+
+.bc-conflict-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bc-conflict-reason {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.bc-status-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 1.5px solid var(--line-strong);
+}
+
+.bc-status-badge.is-pending {
+  background: var(--berry-soft);
+  color: var(--berry);
+  border-color: var(--berry);
+}
+
+.bc-status-badge.is-confirmed {
+  background: var(--sage-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.bc-conflict-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bc-conflict-side {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.bc-conflict-side.is-kept {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--sage-soft);
+}
+
+.bc-conflict-side.is-dropped {
+  opacity: 0.58;
+  text-decoration: line-through;
+}
+
+.bc-side-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.bc-side-amount {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.bc-side-note {
+  font-size: 0.9rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.bc-side-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.bc-conflict-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bc-choice-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bc-choice-btn:hover {
+  background: var(--note-a);
+  color: var(--note-ink);
+}
+
+.bc-choice-btn.is-active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* ---------- 模块四：桑基图 ---------- */
+.bc-sankey-status {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--line);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.bc-sankey-wrap {
+  width: 100%;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.sankey-svg {
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+  display: block;
+}
+
+.sankey-link {
+  opacity: 0.42;
+  cursor: pointer;
+  transition: opacity 0.16s ease;
+}
+
+.sankey-link.is-active {
+  opacity: 0.86;
+}
+
+.sankey-link.is-dimmed {
+  opacity: 0.1;
+}
+
+.sankey-node {
+  cursor: pointer;
+}
+
+.sankey-node-rect {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.sankey-node-label {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-sans);
+}
+
+.sankey-node-meta {
+  fill: var(--text-muted);
+  font-size: 11px;
+  font-family: var(--font-sans);
+}
+
+.sankey-empty {
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  background: var(--bg-alt);
+  border-radius: 14px;
+}
+
+/* ---------- 模块五：消费洞察 4 卡 ---------- */
+.bc-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bc-insight-card {
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 2px solid var(--line-strong);
+  color: var(--note-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bc-insight-card--0 { background: var(--note-a); }
+.bc-insight-card--1 { background: var(--note-c); }
+.bc-insight-card--2 { background: var(--note-b); }
+.bc-insight-card--3 { background: var(--note-d); }
+
+.bc-insight-kicker {
+  font-size: 0.8rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.bc-insight-title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.bc-insight-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.bc-merchant-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.bc-merchant-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.83rem;
+}
+
+.bc-merchant-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.bc-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(58, 42, 36, 0.16);
+  overflow: hidden;
+}
+
+.bc-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ---------- 模块六：明细表与分类微调 ---------- */
+.bc-rules-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--note-a);
+  color: var(--note-ink);
+  border: 2px solid var(--line-strong);
+  font-size: 0.85rem;
+}
+
+.bc-rules-label {
+  font-weight: 700;
+}
+
+.bc-rules-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bc-rule-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--line-strong);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.bc-link-btn {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.bc-select,
+.bc-search {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+
+.bc-search {
+  flex: 1;
+  min-width: 180px;
+}
+
+.bc-records-count {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.bc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 2px solid var(--line-strong);
+  border-radius: 16px;
+}
+
+.bc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 680px;
+}
+
+.bc-table th,
+.bc-table td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px dashed var(--line);
+  vertical-align: middle;
+}
+
+.bc-table th {
+  background: var(--bg-alt);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bc-table th.is-num,
+.bc-table td.is-num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.bc-amt-expense {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.bc-amt-income {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.bc-source-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bc-source-tag--wx { background: var(--sage-soft); color: var(--accent); }
+.bc-source-tag--ali { background: var(--note-d); color: var(--note-ink); }
+.bc-source-tag--bank { background: var(--note-a); color: var(--note-ink); }
+
+.bc-cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bc-cat-btn:hover {
+  background: var(--marigold);
+  color: #3a2a24;
+  border-style: solid;
+}
+
+.bc-cat-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  min-width: 210px;
+}
+
+.bc-cat-editor-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bc-cat-editor select,
+.bc-cat-editor input[type="text"] {
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  width: 100%;
+}
+
+.bc-cat-editor-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.bc-tag-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--bg-alt);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.bc-table-footer {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- 响应式（<= 860px / <= 560px） ---------- */
+@media (max-width: 860px) {
+  .bc-hero-metrics {
+    grid-template-columns: 1fr;
+  }
+  .bc-metric-arrow {
+    transform: rotate(90deg);
+    text-align: center;
+  }
+  .bc-audit-notes,
+  .bc-conflict-pair,
+  .bc-insights-grid {
+    grid-template-columns: 1fr;
+  }
+  .bc-import-cta {
+    align-items: stretch;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .bc-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .bc-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .bc-conflict-actions {
+    flex-direction: column;
+  }
+  .bc-choice-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
