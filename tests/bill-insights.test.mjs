@@ -151,6 +151,34 @@ test("test_sankey_layout_and_svg_dom_without_innerhtml", () => {
   assert.ok(emptyContainer.children[0].textContent.includes("暂无支出"));
 });
 
+test("test_sankey_small_nodes_never_overlap_labels", () => {
+  const sandbox = loadScripts(["bill-checkup/sankey.js"]);
+  const { sankey } = sandbox.BILL_CHECKUP;
+
+  const skewedFlows = [
+    { source: "银行", target: "生活缴费", value: 1850 },
+    { source: "支付宝", target: "购物", value: 126.8 },
+    { source: "微信", target: "餐饮", value: 78.4 },
+    { source: "支付宝", target: "医疗", value: 58.5 },
+    { source: "微信", target: "学习", value: 48.0 },
+    { source: "支付宝", target: "交通", value: 40.6 },
+    { source: "支付宝", target: "娱乐", value: 25.0 },
+  ];
+
+  const layout = clone(sankey.computeSankeyLayout(skewedFlows, 760, 340));
+  assert.equal(layout.rightNodes.length, 7);
+  for (let i = 0; i < layout.rightNodes.length - 1; i += 1) {
+    const curMid = layout.rightNodes[i].y + layout.rightNodes[i].h / 2;
+    const nextMid = layout.rightNodes[i + 1].y + layout.rightNodes[i + 1].h / 2;
+    assert.ok(
+      nextMid - curMid >= 34,
+      `Right-side Sankey labels overlap between ${layout.rightNodes[i].name} and ${layout.rightNodes[i + 1].name}: pitch=${nextMid - curMid}`
+    );
+  }
+  const last = layout.rightNodes[layout.rightNodes.length - 1];
+  assert.ok(last.y + last.h <= layout.height - 14);
+});
+
 test("test_sample_data_runs_through_real_parser_and_reconciler", () => {
   const sandbox = loadScripts([
     "bill-checkup/xlsx-reader.js",

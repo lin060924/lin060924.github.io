@@ -63,28 +63,47 @@
       return rightMap[b] - rightMap[a];
     });
 
-    var padTop = 20;
-    var padBottom = 20;
+    var padTop = 24;
+    var padBottom = 24;
     var padLeft = 148;
     var padRight = 158;
     var nodeWidth = 18;
-    var nodeGap = 14;
-    var usableH = Math.max(120, h - padTop - padBottom);
+    var nodeGap = 16;
+    var minNodeHeight = 22;
+    var usableH = Math.max(180, h - padTop - padBottom);
 
     var leftScale = (usableH - nodeGap * Math.max(0, leftNames.length - 1)) / total;
     var rightScale = (usableH - nodeGap * Math.max(0, rightNames.length - 1)) / total;
-    var scale = Math.min(leftScale, rightScale);
+    var scale = Math.max(0.02, Math.min(leftScale, rightScale));
+
+    function measureColumn(names, valueMap) {
+      var heights = [];
+      var sumH = 0;
+      for (var idx = 0; idx < names.length; idx += 1) {
+        var nh = Math.max(minNodeHeight, valueMap[names[idx]] * scale);
+        heights.push(nh);
+        sumH += nh;
+      }
+      var totalH = sumH + nodeGap * Math.max(0, names.length - 1);
+      return { heights: heights, totalH: totalH };
+    }
+
+    var leftMetrics = measureColumn(leftNames, leftMap);
+    var rightMetrics = measureColumn(rightNames, rightMap);
+    var finalH = Math.max(
+      h,
+      Math.ceil(Math.max(leftMetrics.totalH, rightMetrics.totalH) + padTop + padBottom)
+    );
+    var innerH = finalH - padTop - padBottom;
 
     var leftNodes = [];
     var leftByName = {};
-    var totalLeftH =
-      total * scale + nodeGap * Math.max(0, leftNames.length - 1);
-    var ly = padTop + Math.max(0, (usableH - totalLeftH) / 2);
+    var ly = padTop + Math.max(0, (innerH - leftMetrics.totalH) / 2);
 
     for (var li = 0; li < leftNames.length; li += 1) {
       var ln = leftNames[li];
       var lVal = leftMap[ln];
-      var lh = Math.max(10, lVal * scale);
+      var lh = leftMetrics.heights[li];
       var lNode = {
         name: ln,
         value: round2(lVal),
@@ -103,14 +122,12 @@
 
     var rightNodes = [];
     var rightByName = {};
-    var totalRightH =
-      total * scale + nodeGap * Math.max(0, rightNames.length - 1);
-    var ry = padTop + Math.max(0, (usableH - totalRightH) / 2);
+    var ry = padTop + Math.max(0, (innerH - rightMetrics.totalH) / 2);
 
     for (var ri = 0; ri < rightNames.length; ri += 1) {
       var rn = rightNames[ri];
       var rVal = rightMap[rn];
-      var rh = Math.max(10, rVal * scale);
+      var rh = rightMetrics.heights[ri];
       var rNode = {
         name: rn,
         value: round2(rVal),
@@ -179,7 +196,6 @@
       });
     }
 
-    var finalH = Math.max(h, Math.ceil(Math.max(ly, ry) + padBottom));
     return {
       width: w,
       height: finalH,
