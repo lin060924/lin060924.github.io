@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 420" width="980" height="420" role="img" aria-label="月末批量导入与智能对账确认流三屏改版线框原型">
+  <defs>
+    <style>
+      .bg { fill: #fbebdd; }
+      .frame { fill: #fff7ec; stroke: #3a2a24; stroke-width: 2.2; rx: 18; }
+      .frame-shadow { fill: #f4b63f; rx: 18; }
+      .bar { fill: #f6dfca; stroke: #3a2a24; stroke-width: 1.5; rx: 10; }
+      .chip-green { fill: #d6ead9; stroke: #2e6b55; stroke-width: 1.5; rx: 9; }
+      .chip-yellow { fill: #fbd98a; stroke: #3a2a24; stroke-width: 1.5; rx: 9; }
+      .chip-pink { fill: #f6d6e0; stroke: #b5446e; stroke-width: 1.5; rx: 9; }
+      .btn-primary { fill: #2e6b55; rx: 10; }
+      .btn-ghost { fill: #fff7ec; stroke: #3a2a24; stroke-width: 1.5; rx: 10; }
+      .title { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 16px; font-weight: 800; fill: #3a2a24; }
+      .sub { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #6e564b; }
+      .h-sm { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 13px; font-weight: 700; fill: #3a2a24; }
+      .txt { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; fill: #3a2a24; }
+      .txt-muted { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #6e564b; }
+      .txt-white { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; fill: #fff8ee; }
+      .txt-green { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 12px; font-weight: 700; fill: #2e6b55; }
+      .txt-berry { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11.5px; font-weight: 700; fill: #b5446e; }
+      .arrow { stroke: #2e6b55; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .dashed { stroke: #d9bfa8; stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="980" height="420" rx="20"/>
+
+  <!-- Top Header -->
+  <text class="title" x="32" y="38">改版 PRD 核心交互线框：月末批量导入「透明体检 → 并排裁决 → 可回滚落盘」三步闭环</text>
+  <text class="sub" x="32" y="58">替代传统记账 App「一键盲导 → 账目虚高重复 → 肉眼逐条删」的崩溃体验</text>
+
+  <!-- Screen 1 -->
+  <rect class="frame-shadow" x="36" y="84" width="272" height="304"/>
+  <rect class="frame" x="30" y="78" width="272" height="304"/>
+  <rect class="chip-yellow" x="46" y="94" width="124" height="24"/>
+  <text class="h-sm" x="58" y="110">Step 1 · 预检体检卡</text>
+  <text class="txt-muted" x="180" y="110">落盘前 100% 透明</text>
+
+  <rect class="bar" x="46" y="130" width="240" height="58"/>
+  <text class="txt-muted" x="58" y="148">原始流水支出 → 清洗后净支出</text>
+  <text class="title" x="58" y="174">¥5,538 → ¥2,542.7</text>
+
+  <rect class="chip-green" x="46" y="200" width="240" height="36"/>
+  <text class="txt-green" x="58" y="216">✓ 中性内部流转已过滤  -¥2,500</text>
+  <text class="txt-muted" x="58" y="230">信用卡还款 / 零钱提现（展开可恢复）</text>
+
+  <rect class="chip-green" x="46" y="244" width="240" height="36"/>
+  <text class="txt-green" x="58" y="260">✓ 14天退款双向冲销  -¥339</text>
+  <text class="txt-muted" x="58" y="274">同步消除伴生退款收入，防收支双虚高</text>
+
+  <rect class="chip-pink" x="46" y="288" width="240" height="36"/>
+  <text class="txt-berry" x="58" y="304">! 跨平台疑似重复  2 组待确认</text>
+  <text class="txt-muted" x="58" y="318">微信/支付宝 × 银行快捷同日同额</text>
+
+  <rect class="btn-primary" x="46" y="336" width="240" height="32"/>
+  <text class="txt-white" x="104" y="356">进入冲突核对（2组）</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <path class="arrow" d="M 310 230 L 344 230 M 336 222 L 344 230 L 336 238"/>
+
+  <!-- Screen 2 -->
+  <rect class="frame-shadow" x="358" y="84" width="272" height="304"/>
+  <rect class="frame" x="352" y="78" width="272" height="304"/>
+  <rect class="chip-pink" x="368" y="94" width="136" height="24"/>
+  <text class="txt-berry" x="380" y="110">Step 2 · 并排裁决台</text>
+  <text class="txt-muted" x="514" y="110">绝不静默覆盖</text>
+
+  <text class="txt-muted" x="368" y="138">匹配原因：同金额 ¥29.90 · 相差 0 天</text>
+
+  <!-- Left vs Right mini cards -->
+  <rect class="chip-green" x="368" y="148" width="114" height="86"/>
+  <text class="txt-green" x="378" y="166">微信明细（推荐）</text>
+  <text class="h-sm" x="378" y="186">¥29.90</text>
+  <text class="txt" x="378" y="204">瑞幸咖啡-生椰拿铁</text>
+  <text class="txt-muted" x="378" y="222">12-12 09:18 · 餐饮</text>
+
+  <rect class="bar" x="492" y="148" width="116" height="86"/>
+  <text class="txt-muted" x="502" y="166">银行流水（简略）</text>
+  <text class="h-sm" x="502" y="186">¥29.90</text>
+  <text class="txt" x="502" y="204">财付通-快捷支付</text>
+  <text class="txt-muted" x="502" y="222">12-12 · 其他支出</text>
+
+  <!-- 3-way buttons -->
+  <rect class="btn-primary" x="368" y="246" width="240" height="28"/>
+  <text class="txt-white" x="416" y="264">● 保留微信明细（推荐）</text>
+  <rect class="btn-ghost" x="368" y="280" width="116" height="28"/>
+  <text class="txt" x="392" y="298">保留银行记录</text>
+  <rect class="btn-ghost" x="492" y="280" width="116" height="28"/>
+  <text class="txt" x="520" y="298">两笔都保留</text>
+
+  <line class="dashed" x1="368" y1="322" x2="608" y2="322"/>
+  <text class="txt-muted" x="368" y="340">支持「一键全部采纳推荐」· 任意时刻可改回</text>
+  <text class="txt-green" x="368" y="360">实时联动：净支出、桑基图、明细表同步刷新</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <path class="arrow" d="M 632 230 L 666 230 M 658 222 L 666 230 L 658 238"/>
+
+  <!-- Screen 3 -->
+  <rect class="frame-shadow" x="680" y="84" width="272" height="304"/>
+  <rect class="frame" x="674" y="78" width="272" height="304"/>
+  <rect class="chip-green" x="690" y="94" width="144" height="24"/>
+  <text class="txt-green" x="702" y="110">Step 3 · 安心落盘回滚</text>
+
+  <rect class="bar" x="690" y="132" width="240" height="64"/>
+  <text class="h-sm" x="702" y="152">导入完成：新增 15 笔干净记录</text>
+  <text class="txt-muted" x="702" y="170">已自动保存变更前账本快照 #20261212</text>
+  <text class="txt-muted" x="702" y="186">异常/误导文件 1 键恢复导入前状态</text>
+
+  <rect class="chip-yellow" x="690" y="208" width="240" height="58"/>
+  <text class="h-sm" x="702" y="226">即时正向反馈（破除记账疲惫）</text>
+  <text class="txt" x="702" y="244">• 渠道→分类流向桑基图</text>
+  <text class="txt" x="702" y="258">• 拿铁因子 / 深夜消费 / 轻点改分类</text>
+
+  <rect class="btn-primary" x="690" y="280" width="240" height="32"/>
+  <text class="txt-white" x="742" y="300">查看体检报告 / 导出 CSV</text>
+
+  <rect class="btn-ghost" x="690" y="322" width="240" height="30"/>
+  <text class="txt-berry" x="744" y="341">↺ 撤销本次导入（快照回滚）</text>
+
+  <!-- Footer Note -->
+  <text class="txt-muted" x="30" y="406">设计原则：零黑盒覆盖 · 零隐私上传（浏览器本地/端侧计算） · 严格支出恒等式校验 · 已由在线原型 bill-checkup/ 完整跑通验证</text>
+</svg>
